@@ -720,7 +720,7 @@ export default function StakeholderDashboard() {
             Could not load stakeholder data
           </div>
           <div style={{ color: theme.textMuted, lineHeight: 1.7, fontSize: 14 }}>
-            Check that the Google Sheet is shared with access enabled for CSV export, then try
+            Check that the OneDrive Excel file is shared with access enabled for CSV export, then try
             refreshing again.
           </div>
           <pre
