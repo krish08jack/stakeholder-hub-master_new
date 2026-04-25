@@ -1,6 +1,13 @@
 # Stakeholder Hub WRI
 
 Fast stakeholder contact lookup built with React and Vite.
+Free forever under the Hobby plan, making it suitable for personal projects and early-stage apps 
+Includes up to 100 GB of bandwidth per month for data transfer 
+Supports roughly 1 million edge requests per month 
+Comes with serverless compute capacity, including around 4 CPU hours per month and approximately 360 GB-hours of memory usage 
+Allows free deployments, with a limit of up to 100 deployments per day 
+Provides built-in SSL and global CDN, ensuring secure (HTTPS) and fast access worldwide without any additional cost
+
 
 ## What it does
 
