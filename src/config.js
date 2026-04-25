@@ -1,30 +1,27 @@
 export const GOOGLE_SHEET_CONFIG = {
-  sheetId: "https://onewri-my.sharepoint.com/:x:/r/personal/krishan_sharma_wri_org/Documents/WRI%20RJ%20Stakeholder%20Tool/Stakeholder-Hub.xlsx?d=w19381ad4549b4134a8bbe4e765969894&csf=1&web=1&e=F4tMdl",
+  sheetId: "https://docs.google.com/spreadsheets/d/1PLqdAe1hbB-1Zk-3ae-NkcXAh1C7afxk/export?format=csv",
   
-  // Sheet names and their corresponding state names (as they appear in sheets)
+  // Sheet GIDs and their corresponding state names (as they appear in sheets)
   stateSheets: {
-    "National": "National", // Use sheet names instead of GIDs for SharePoint
-    "Rajasthan": "Rajasthan",
-    "Madhya Pradesh": "Madhya Pradesh",
-    // "Full State Name": "Sheet Name", // Add new states here as they're created
+    "National": 1990276755, // Updated GID from your URL
+    "Rajasthan": 909767070, // Keep existing - update if needed
+    "Madhya Pradesh": 1699599823, // Keep existing - update if needed
+    // "Full State Name": gidNumber, // Add new states here as they're created
   },
   
-  getCsvUrl(sheetName) { 
-    // For SharePoint OneDrive Excel files, we need to construct the CSV export URL
-    // Format: base URL with sheet parameter
-    const baseUrl = this.sheetId.split('?')[0]; // Remove query params
-    return `${baseUrl}?action=embedview&wdExportFormat=csv&wdSheet=${encodeURIComponent(sheetName)}`;
+  getCsvUrl() { 
+    return this.sheetId;
   },
   
-  // Helper: Get all sheet names from stateSheets config
-  getAllStateSheetNames() {
+  // Helper: Get all GIDs from stateSheets config
+  getAllStateGids() {
     return Object.values(this.stateSheets);
   },
   
-  // Helper: Get state name from sheet name
-  getStateFromSheetName(sheetName) {
-    for (const [state, stateSheet] of Object.entries(this.stateSheets)) {
-      if (stateSheet === sheetName) return state;
+  // Helper: Get state name from GID
+  getStateFromGid(gid) {
+    for (const [state, stateGid] of Object.entries(this.stateSheets)) {
+      if (stateGid === gid) return state;
     }
     return null;
   },

@@ -133,19 +133,20 @@ const mapRow = (row, rowIndex, sheetState) => {
   };
 };
 
-// Fetch a single sheet by sheet name and parse it
-const fetchSheetBySheetName = async (sheetName) => {
-  const csvUrl = GOOGLE_SHEET_CONFIG.getCsvUrl(sheetName);
+// Fetch a single sheet by GID and parse it
+const fetchSheetByGid = async (gid) => {
+  const baseUrl = GOOGLE_SHEET_CONFIG.getCsvUrl();
+  const csvUrl = `${baseUrl}&gid=${gid}&t=${Date.now()}`;
   
-  // Get the configured state name for this sheet
-  const configuredState = GOOGLE_SHEET_CONFIG.getStateFromSheetName(sheetName);
+  // Get the configured state name for this GID
+  const configuredState = GOOGLE_SHEET_CONFIG.getStateFromGid(gid);
   
   try {
     if (isDev) {
       console.debug(`Fetching ${configuredState} sheet...`);
     }
     const response = await fetch(csvUrl, { mode: 'cors' });
-    if (!response.ok) throw new Error(`Failed to fetch sheet ${sheetName}`);
+    if (!response.ok) throw new Error(`Failed to fetch sheet GID ${gid}`);
     
     const csvText = await response.text();
     const rows = parseCSV(csvText);
@@ -165,19 +166,19 @@ const fetchSheetBySheetName = async (sheetName) => {
 
 // Fetch ALL state sheets and combine them
 export const fetchStakeholders = async () => {
-  const sheetNames = GOOGLE_SHEET_CONFIG.getAllStateSheetNames();
+  const sheetGids = GOOGLE_SHEET_CONFIG.getAllStateGids();
   
-  if (sheetNames.length === 0) {
+  if (sheetGids.length === 0) {
     throw new Error('No state sheets configured. Please add sheets to GOOGLE_SHEET_CONFIG.stateSheets');
   }
   
   try {
     if (isDev) {
-      console.debug(`Loading ${sheetNames.length} state sheet(s)...`);
+      console.debug(`Loading ${sheetGids.length} state sheet(s)...`);
     }
     
     // Fetch all sheets in parallel
-    const allSheetPromises = sheetNames.map(sheetName => fetchSheetBySheetName(sheetName));
+    const allSheetPromises = sheetGids.map(gid => fetchSheetByGid(gid));
     
     const allSheetResults = await Promise.all(allSheetPromises);
     
